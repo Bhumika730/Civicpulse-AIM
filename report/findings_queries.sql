@@ -76,3 +76,24 @@ SELECT COUNT(*) FILTER (WHERE stop_ts IS NOT NULL AND stop_ts > due_ts)         
        COUNT(*) FILTER (WHERE stop_ts IS NULL AND due_ts < getvariable('as_of_ts')
                           AND reg_ts < getvariable('as_of_ts') - INTERVAL 30 DAY)               AS open_overdue_over_30d
 FROM fact_complaint WHERE type_code = 'LEAKAGE';
+
+-- Q8: leakage by zone in the columns of KJSL's monthly return (report section 3.5)
+-- Registered = Within time + Late + Pending. Late = closed after due_ts. Pending = still open at the as-of time
+-- (on time or not). % within time = Within time / Registered, as on the client's form.
+CREATE OR REPLACE VIEW q8_return_terms AS
+SELECT zone_code,
+       COUNT(*)                                                      AS registered,
+       COUNT(*) FILTER (WHERE stop_ts IS NOT NULL AND stop_ts <= due_ts) AS within_time,
+       COUNT(*) FILTER (WHERE stop_ts IS NOT NULL AND stop_ts >  due_ts) AS late,
+       COUNT(*) FILTER (WHERE stop_ts IS NULL)                       AS pending,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE stop_ts IS NOT NULL AND stop_ts <= due_ts) / COUNT(*)) AS pct_within_time
+FROM fact_complaint WHERE type_code = 'LEAKAGE'
+GROUP BY ALL
+UNION ALL
+SELECT 'ALL', COUNT(*),
+       COUNT(*) FILTER (WHERE stop_ts IS NOT NULL AND stop_ts <= due_ts),
+       COUNT(*) FILTER (WHERE stop_ts IS NOT NULL AND stop_ts >  due_ts),
+       COUNT(*) FILTER (WHERE stop_ts IS NULL),
+       ROUND(100.0 * COUNT(*) FILTER (WHERE stop_ts IS NOT NULL AND stop_ts <= due_ts) / COUNT(*))
+FROM fact_complaint WHERE type_code = 'LEAKAGE'
+ORDER BY pct_within_time;
