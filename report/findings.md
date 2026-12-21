@@ -16,7 +16,7 @@ Owner: Bhumika Gandhi. Data: complaint register, 1 Nov 2025 to 31 Oct 2026, meas
 - **Clock stop:** the closing date (CLOSE_DT). RESOLVED_DT is not used until open point 1 is answered.
 - **Incidents:** complaints of the same type in the same zone and locality, each registered within 6 hours of the previous one, count as one incident. Its clock runs from the first complaint to the last one closed.
 - **Data:** 30,602 complaints after duplicates, test rows and rows with a closing date before the registration date were set aside. 371 leakage complaints with no zone are shown as Unallocated.
-- **Traceability:** every number comes from a view in report/findings_queries.sql (Q1 to Q7), built on the tables in sql/.
+- **Traceability:** every number comes from a view in report/findings_queries.sql (Q1 to Q8), built on the tables in sql/.
 
 ## 3. Findings
 
@@ -95,6 +95,31 @@ xychart-beta
     y-axis "complaints" 0 --> 120
     bar [109, 43, 33, 31, 29, 29, 29, 28, 27, 26, 24, 21, 21, 17, 16]
 ```
+
+### 3.5 The same leakage figures in your monthly return columns (Q8)
+
+This table uses the columns of KJSL's Monthly Return of Consumer Complaints, so the figures can be checked against the return. On the form, Late means closed after the time allowed and Pending means still open, so Registered = Within time + Late + Pending. In sections 3.1 to 3.4, "late" also counts pending complaints that are past their due time, which is why those percentages are higher. 917 of the 923 pending leaks were already past due on 31 Oct 2026.
+
+| Zone | Registered | Within time | Late | Pending | % within time |
+|---|---|---|---|---|---|
+| Zone 9 | 497 | 375 | 65 | 57 | 75 |
+| Zone 4 | 1,061 | 795 | 167 | 99 | 75 |
+| Zone 7B | 413 | 331 | 41 | 41 | 80 |
+| Zone 7A | 371 | 298 | 31 | 42 | 80 |
+| **All zones** | 9,058 | 7,348 | 787 | 923 | 81 |
+| Zone 10 | 738 | 601 | 51 | 86 | 81 |
+| Unallocated | 371 | 302 | 31 | 38 | 81 |
+| Zone 12 | 680 | 559 | 55 | 66 | 82 |
+| Zone 6 | 609 | 499 | 37 | 73 | 82 |
+| Zone 2 | 650 | 535 | 44 | 71 | 82 |
+| Zone 8 | 703 | 585 | 45 | 73 | 83 |
+| Zone 1 | 664 | 550 | 48 | 66 | 83 |
+| Zone 7 | 397 | 328 | 35 | 34 | 83 |
+| Zone 5 | 522 | 434 | 34 | 54 | 83 |
+| Zone 3 | 768 | 640 | 60 | 68 | 83 |
+| Zone 11 | 614 | 516 | 43 | 55 | 84 |
+
+Zones 4 and 9 close 75% of leaks within time, against 80% to 84% in every other zone. The return says figures once filed are not revised, which is another reason to clean up the pending complaints (recommendation 2) before a month is filed.
 
 ## 4. Recommendations
 
